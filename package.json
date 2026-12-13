@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build --webpack"
-  },
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint"
+},
   "dependencies": {
     "@fontsource/norwester": "^5.3.1",
     "@gsap/react": "^2.1.2",
@@ -32,3 +35,11 @@
     "typescript": "^5"
   }
 }
+
+
+
+
+
+
+
+
