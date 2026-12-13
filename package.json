@@ -3,10 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "next build --webpack"
   },
   "dependencies": {
     "@fontsource/norwester": "^5.3.1",
@@ -31,6 +28,7 @@
     "eslint-config-next": "16.5.1",
     "simple-icons": "^16.40.0",
     "tailwindcss": "4.3.3",
+    "three": "^0.187.0",
     "typescript": "^5"
   }
 }
