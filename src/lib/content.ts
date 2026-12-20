@@ -211,7 +211,7 @@ export const faqs = [
 
 export type Member = { name: string; role: string; photo: string; bio: string; focus?: string; years?: number; linkedin?: string};
 export const team: Member[] = [
-  { name: "Anas Zaman Qureshi", role: "Chairman", photo: "/team/anas-zaman-qureshi.webp",
+  { name: "Annas Zaman Qureshi", role: "Chairman", photo: "/team/anas-zaman-qureshi.webp",
     bio: "Chairs the board and guards Tecnofyre's long-term direction. Anas brings governance, financial discipline and steady counsel, helping leadership make bold bets wisely and build a company clients can trust for years." },
   { name: "Muhammad Hayan", role: "CEO", photo: "/team/muhammad-hayan.webp",
     bio: "Sets the vision and keeps Tecnofyre aimed at one thing: measurable growth for every client. Hayan leads strategy, partnerships and culture, and makes sure every project ships with ambition and integrity." },
