@@ -20,7 +20,8 @@ export const hero = {
   intro:
     "Websites, apps, CRM and AI automation that turn your boldest ideas into revenue, then keep it growing while you sleep.",
   cta: "Start your project",
-  industries: { value: 15, suffix: "+", label: "industries", sub: "we've shipped for: from e-commerce to healthcare and SaaS" },
+  // industries: { value: 15, suffix: "+", label: "industries", sub: "we've shipped for: from e-commerce to healthcare and SaaS" },
+  industries: { value: 6, suffix: "", label: "services", sub: "web, apps, design, marketing, cloud and AI, all under one team" },
 };
 
 export type Service = { title: string; body: string; icon: IconName; tag?: string };
@@ -35,20 +36,67 @@ export const services: Service[] = [
   { title: "AI & Automation", icon: "spark", tag: "New", body: "AI agents, chatbots and CRM workflows on GoHighLevel, HubSpot and Zapier that do the busywork while your team sells." },
 ];
 
-export type Case = { no: string; title: string; niche: string; results: string[]; hue: number };
+// export type Case = { no: string; title: string; niche: string; results: string[]; hue: number };
+// export const cases: Case[] = [
+//   { no: "#1", title: "E-commerce Platform", niche: "fashion retail", results: ["+62% online revenue", "1.2s average load time"], hue: 330 },
+//   { no: "#2", title: "Fitness Mobile App", niche: "health startup", results: ["50k+ downloads", "4.8★ store rating"], hue: 345 },
+//   { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", results: ["−40% manual work", "3× faster reporting"], hue: 320 },
+//   { no: "#4", title: "SEO + Google Ads", niche: "real estate", results: ["3× qualified leads", "−35% cost per lead"], hue: 338 },
+//   { no: "#5", title: "Brand & Website", niche: "healthcare clinic", results: ["+85% online bookings", "Top-3 local rankings"], hue: 312 },
+// ];
+
+export type Case = {
+  no: string;
+  title: string;
+  niche: string;
+  results: { value: string; label: string }[];
+  hue: number;
+  image?: string;
+  concept?: boolean;
+  client?: string;     
+  summary?: string;     
+  timeframe?: string;
+  problem?: string;
+  plan?: string[];
+};
+
 export const cases: Case[] = [
-  { no: "#1", title: "E-commerce Platform", niche: "fashion retail", results: ["+62% online revenue", "1.2s average load time"], hue: 330 },
-  { no: "#2", title: "Fitness Mobile App", niche: "health startup", results: ["50k+ downloads", "4.8★ store rating"], hue: 345 },
-  { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", results: ["−40% manual work", "3× faster reporting"], hue: 320 },
-  { no: "#4", title: "SEO + Google Ads", niche: "real estate", results: ["3× qualified leads", "−35% cost per lead"], hue: 338 },
-  { no: "#5", title: "Brand & Website", niche: "healthcare clinic", results: ["+85% online bookings", "Top-3 local rankings"], hue: 312 },
+  { no: "#1", title: "E-commerce Platform", niche: "fashion retail", hue: 330, concept: true,
+    summary: "Concept: a fast online store with simple checkout and product pages built to convert.",
+    problem: "Fashion stores lose buyers to slow pages and long checkouts.",
+    plan: ["Fast product and category pages", "One-page checkout", "Mobile-first design", "Analytics to track conversion"],
+    results: [{ value: "+30%", label: "online revenue" }, { value: "<2s", label: "load time" }] },
+  
+    { no: "#2", title: "Fitness Mobile App", niche: "health startup", hue: 345, concept: true,
+    summary: "Concept: a workout app with training plans, streaks and reminders that bring users back daily.",
+    problem: "Most fitness apps are deleted within a week because users lose motivation.",
+    plan: ["Personalised training plans", "Streaks and progress tracking", "Smart reminders", "iOS and Android from one codebase"],
+    results: [{ value: "10k", label: "downloads in year one" }, { value: "4.5+", label: "store rating" }] },
+
+  { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", hue: 320, concept: true,
+    summary: "Concept: one dashboard that replaces manual spreadsheets with live shipment reports.",
+    problem: "Logistics teams waste hours moving shipment data between spreadsheets.",
+    plan: ["Live shipment dashboard", "Automated daily reports", "Role-based access", "Integrations with existing tools"],
+    results: [{ value: "−30%", label: "manual work" }, { value: "2×", label: "faster reporting" }] },
+
+  { no: "#4", title: "SEO + Google Ads", niche: "real estate", hue: 338, concept: true,
+    summary: "Concept: a local SEO and ads plan that brings in qualified property leads at a lower cost.",
+    problem: "Real estate leads are expensive and most clicks never turn into enquiries.",
+    plan: ["Local SEO and Google Business setup", "Ads built around buyer intent", "Landing pages for each campaign", "Monthly lead and cost reporting"],
+    results: [{ value: "2×", label: "qualified leads" }, { value: "−20%", label: "cost per lead" }] },
+
+  { no: "#5", title: "Brand & Website", niche: "healthcare clinic", hue: 312, concept: true,
+    summary: "Concept: a clean clinic website with online booking and local search visibility.",
+    problem: "Clinics lose patients because they are hard to find and hard to book.",
+    plan: ["Clear brand and website", "Online appointment booking", "Local search optimisation", "Fast, accessible pages"],
+    results: [{ value: "+40%", label: "online bookings" }, { value: "Top 5", label: "local rankings" }] },
 ];
 
 export const process = [
-  { step: "Discover", body: "We dig into your numbers, customers and competitors to find the shortest route to revenue." },
-  { step: "Design", body: "You click through the real thing before a single line of code is written. No surprises later." },
-  { step: "Build", body: "Tight weekly sprints, live demos and clean, tested code. You watch it come to life." },
-  { step: "Launch & scale", body: "We go live, then keep tuning with real data: SEO, ads and automations that compound month after month." },
+  { step: "Discover", time: "1 week", deliverable: "Audit and roadmap", body: "We dig into your numbers, customers and competitors to find the shortest route to revenue." },
+  { step: "Design", time: "1-2 weeks", deliverable: "Clickable prototype", body: "You click through the real thing before a single line of code is written. No surprises later." },
+  { step: "Build", time: "3-8 weeks", deliverable: "Weekly live demos and tested code", body: "Tight weekly sprints, live demos and clean, tested code. You watch it come to life." },
+  { step: "Launch & scale", time: "Ongoing", deliverable: "Live product and monthly reports", body: "We go live, then keep tuning with real data: SEO, ads and automations that compound month after month." },
 ];
 
 export const stack = ["Next.js", "React", "Flutter", "Node.js", "Laravel", "Shopify", "WordPress", "AWS", "Figma", "Google Ads", "Meta Ads", "OpenAI"];
@@ -82,7 +130,25 @@ export const footer = {
 };
 
 // TODO: confirm Tecnofyre's real contact address.
-export const contact = { email: "hello@tecnofyre.com", site: "https://tecnofyre.com" };
+export const contact: {
+  email: string;
+  site: string;
+  whatsapp?: string;   // digits only with country code, e.g. "923001234567"
+  phone?: string;      // display text, e.g. "+92 300 1234567"
+  city?: string;       // e.g. "Karachi, Pakistan"
+  linkedin?: string;   // full URL
+  instagram?: string;  // full URL
+  facebook?: string;   // full URL
+} = {
+  email: "info@tecnofyre.com",
+  site: "https://tecnofyre.com",
+  whatsapp: "",
+  phone: "",
+  city: "",
+  linkedin: "",
+  instagram: "",
+  facebook: "",
+};
 
 export const slug = (t: string) => t.toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -142,7 +208,8 @@ export const faqs = [
 ];
 
 // About page: the team. Bios describe each role; photos live in /public/team (original colours, framed only).
-export type Member = { name: string; role: string; photo: string; bio: string };
+
+export type Member = { name: string; role: string; photo: string; bio: string; focus?: string; years?: number; linkedin?: string};
 export const team: Member[] = [
   { name: "Anas Zaman Qureshi", role: "Chairman", photo: "/team/anas-zaman-qureshi.webp",
     bio: "Chairs the board and guards Tecnofyre's long-term direction. Anas brings governance, financial discipline and steady counsel, helping leadership make bold bets wisely and build a company clients can trust for years." },
@@ -160,6 +227,6 @@ export const team: Member[] = [
     bio: "Your first hello at Tecnofyre. Muaaz listens first, uncovers what growth really means for your business and shapes the right mix of web, apps, marketing and automation to get you there." },
   { name: "Muhammad Ahad", role: "Product Designer", photo: "/team/muhammad-ahad.webp",
     bio: "Designs the experiences people remember. Ahad turns research and rough ideas into intuitive flows, polished interfaces and design systems that make products effortless to use and easy to build." },
-  { name: "Tehami", role: "Senior Developer", photo: "/team/tehami.webp",
+  { name: "MUHAMMAD Tehami HASAN", role: "Senior Developer", photo: "/team/tehami.webp",
     bio: "Writes the code that makes it all work. Tehami builds fast, robust front ends and back ends, untangles the hardest technical problems and helps the team keep every codebase clean and maintainable." },
 ];

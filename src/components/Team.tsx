@@ -17,19 +17,40 @@ function Card({ m, i, open, onToggle }: { m: Member; i: number; open: boolean; o
       className="group relative aspect-[3/4.2] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[22px] bg-[#1c1619] outline-none ring-1 ring-white/[.06] transition-shadow duration-700 focus-visible:ring-2 focus-visible:ring-blush sm:w-[calc((100%-16px)/2)] md:w-[calc((100%-32px)/3)] lg:w-[calc((100%-48px)/4)] hover:shadow-[0_30px_80px_-30px_rgba(244,72,154,.55)]">
       <Image src={m.photo} alt={m.name} fill sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, (min-width:640px) 50vw, 78vw"
         className="object-cover transition-transform duration-[1.2s] ease-premium group-hover:scale-[1.06] group-data-[open=true]:scale-[1.06]" />
+      
       {/* name plate */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d090b]/90 via-[#0d090b]/40 to-transparent px-5 pb-5 pt-16">
+
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d090b]/95 via-[#0d090b]/65 to-transparent px-5 pb-5 pt-20">
         <h3 className="text-[19px] font-medium leading-tight text-white">{m.name}</h3>
-        <p className="mt-1 text-[12.5px] text-[#ffb98a]">{m.role}</p>
+        <p className="mt-1 text-[12.5px] text-[#ffb98a]">{m.role}{m.years ? ` · ${m.years}+ yrs experience` : ""}</p>
+        <p className="mt-2 line-clamp-2 text-[12.5px] leading-snug text-white/75">
+          {m.focus ?? `${m.bio.split(". ")[0].replace(/\.$/, "")}.`}
+        </p>
+        {m.linkedin && (
+          <a href={m.linkedin} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
+            className="mt-2 inline-block text-[12px] text-white/80 underline-offset-4 hover:text-white hover:underline">
+            LinkedIn ↗
+          </a>
+        )}
       </div>
+      
       {/* bio panel */}
+
       <div aria-hidden={!open}
         className="absolute inset-0 flex flex-col justify-between bg-[linear-gradient(165deg,#f3c5d6_0%,#f8c3b8_55%,#ffb38a_100%)] p-5 text-ink transition-[clip-path] duration-700 ease-premium [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] group-data-[open=true]:[clip-path:inset(0_0_0_0)]">
         <div>
           <p className="font-head text-[22px] leading-tight">{m.name}</p>
           <p className="mt-1 text-[12.5px] font-medium text-[#a3285e]">{m.role}</p>
         </div>
-        <p className="text-[14px] leading-snug text-ink/80">{m.bio}</p>
+        <div>
+          <p className="text-[14px] leading-snug text-ink/80">{m.bio}</p>
+          {m.linkedin && (
+            <a href={m.linkedin} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
+              className="mt-3 inline-block text-[13px] font-medium text-[#a3285e] underline-offset-4 hover:underline">
+              View LinkedIn ↗
+            </a>
+          )}
+        </div>
       </div>
     </motion.article>
   );
@@ -95,7 +116,7 @@ export default function Team() {
           </div>
           <button type="button" onClick={() => go(1)} disabled={edge.end} aria-label="Next team member" className={`${btn} lg:hidden`}><Arrow /></button>
         </div>
-        <p className="mt-5 text-center text-[12px] text-white/35 [@media(hover:hover)]:hidden">Tap a card to read more</p>
+        <p className="mt-5 text-center text-[12px] text-white/35 [@media(hover:hover)]:hidden">Tap a card for the full Profile</p>
       </div>
     </section>
   );

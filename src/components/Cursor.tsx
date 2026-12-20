@@ -20,13 +20,15 @@ export default function Cursor() {
     document.body.classList.add("has-cursor");
 
     let x = -100, y = -100, tx = x, ty = y, vx = 0, tilt = 0, spin = 0, scale = 1, raf = 0;
-    let hover = false, down = false, text = false, shown = false;
+    // let hover = false, down = false, text = false, shown = false;
+        let hover = false, down = false, text = false, shown = false, over = false;
 
     const move = (e: PointerEvent) => {
       x = e.clientX; y = e.clientY;
       const el = e.target as HTMLElement;
       text = !!el.closest("input,textarea,select,[contenteditable=true]");
       hover = !text && !!el.closest("a,button,[data-cursor],[role=button],label");
+      over = !hover && !!el.closest("h1,h2,h3,h4,p,li");
       // over the dot hero the WebGL light is the cursor; the T steps aside except on links
       if (el.closest("[data-cursor-hide]") && !el.closest("a,button")) text = true;
       if (!shown) { tx = x; ty = y; shown = true; root.current?.classList.remove("opacity-0"); }
@@ -43,7 +45,8 @@ export default function Cursor() {
       tilt += (Math.max(-40, Math.min(40, -vx * 2.2)) - tilt) * 0.15;
       if (hover && !still) spin += 2.4; else spin += ((Math.round(spin / 360) * 360) - spin) * 0.12;
       scale += ((down ? 0.75 : hover ? 1.45 : 1) - scale) * 0.2;
-      if (t.current) t.current.style.opacity = hover ? "0.85" : "1";
+      // if (t.current) t.current.style.opacity = hover ? "0.85" : "1";
+      if (t.current) t.current.style.opacity = hover ? "0.9" : over ? "0.3" : "0.85";
       const hide = text ? 0 : 1;
       if (dot.current) dot.current.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${hover ? 0 : hide})`;
       if (t.current) {
@@ -66,7 +69,8 @@ export default function Cursor() {
 
   return (
     <div ref={root} aria-hidden className="pointer-events-none fixed inset-0 z-[100] hidden opacity-0 transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:block">
-      <div ref={t} className="absolute left-0 top-0 h-7 w-7 will-change-transform drop-shadow-[0_4px_10px_rgba(244,72,154,.45)]">
+      {/* <div ref={t} className="absolute left-0 top-0 h-7 w-7 will-change-transform drop-shadow-[0_4px_10px_rgba(244,72,154,.45)]"> */}
+        <div ref={t} className="absolute left-0 top-0 h-6 w-6 transition-opacity duration-200 will-change-transform drop-shadow-[0_4px_10px_rgba(244,72,154,.45)]">
         <svg viewBox="0 0 28 28" className="h-full w-full">
           <defs>
             <linearGradient id="tcur" x1="0.3" y1="1" x2="0.8" y2="0">

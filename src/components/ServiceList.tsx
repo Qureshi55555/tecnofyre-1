@@ -16,8 +16,8 @@ export default function ServiceList() {
             <div className="flex items-start gap-4">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blush text-wine transition-transform duration-700 ease-premium group-hover:rotate-[360deg]"><Icon name={s.icon} className="h-5 w-5" /></span>
               <h2 className="text-[clamp(28px,3.2vw,44px)] leading-[1.05] tracking-[-0.03em]">
-                {s.title}
-                {s.tag && <span className="ml-3 inline-block -translate-y-2 rounded bg-gradient-to-r from-[#ff8a3d] to-wine-2 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase text-white">{s.tag}</span>}
+              <Link href={`/services/${slug(s.title)}`} className="hover:text-wine">{s.title}</Link>
+              {s.tag && <span className="ml-3 inline-block -translate-y-2 rounded bg-gradient-to-r from-[#ff8a3d] to-wine-2 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase text-white">{s.tag}</span>}
               </h2>
             </div>
             <p className="text-[17px] leading-relaxed text-ink/70">{d.intro}</p>
@@ -30,9 +30,14 @@ export default function ServiceList() {
               <div className="mt-6 flex flex-wrap gap-2">
                 {d.stack.map((x) => <span key={x} className="rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 text-[12.5px] text-ink/70">{x}</span>)}
               </div>
-              <Link href="/contact" className="mt-7 inline-flex items-center gap-2 text-[14px] font-medium text-wine">
-                Get a free plan for this <Arrow dir="up-right" className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
-              </Link>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link href={`/services/${slug(s.title)}`} className="inline-flex items-center gap-2 text-[14px] font-medium text-wine underline-offset-4 hover:underline">
+                  Learn more about {s.title}
+                </Link>
+                <Link href="/contact" className="inline-flex items-center gap-2 text-[14px] font-medium text-wine">
+                  Get a free plan for this <Arrow dir="up-right" className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
+                </Link>
+              </div>
             </div>
           </motion.article>
         );
