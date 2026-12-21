@@ -13,4 +13,8 @@ export default function ContactPage() {
   );
 }
 
-export const metadata: Metadata = { title: "Contact", description: "Tell Tecnofyre about your idea and get a clear plan, timeline and honest estimate. The first call is free." };
+export const metadata: Metadata = {
+  title: "Contact: Get a Free Project Plan and Estimate",
+  description: "Tell Tecnofyre about your website, app or automation idea and get a clear plan, timeline and honest estimate. The first call is free.",
+  alternates: { canonical: "/contact" },
+};

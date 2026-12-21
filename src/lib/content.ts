@@ -1,12 +1,12 @@
 // All site copy lives here so it can be swapped for Tecnofyre's final wording in one place.
-// Case figures and client quotes below are SAMPLE content — replace with real ones before launch.
+// Cases below are labelled CONCEPT projects with target results. When a real client project is ready, set concept:false and add client, image, timeframe and real results.
 
 // `href` is a page; `hash` (optional) is the matching section on the homepage.
 export const nav = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Process", href: "/#process" },
+  { label: "Process", href: "/services#process" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -36,15 +36,6 @@ export const services: Service[] = [
   { title: "AI & Automation", icon: "spark", tag: "New", body: "AI agents, chatbots and CRM workflows on GoHighLevel, HubSpot and Zapier that do the busywork while your team sells." },
 ];
 
-// export type Case = { no: string; title: string; niche: string; results: string[]; hue: number };
-// export const cases: Case[] = [
-//   { no: "#1", title: "E-commerce Platform", niche: "fashion retail", results: ["+62% online revenue", "1.2s average load time"], hue: 330 },
-//   { no: "#2", title: "Fitness Mobile App", niche: "health startup", results: ["50k+ downloads", "4.8★ store rating"], hue: 345 },
-//   { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", results: ["−40% manual work", "3× faster reporting"], hue: 320 },
-//   { no: "#4", title: "SEO + Google Ads", niche: "real estate", results: ["3× qualified leads", "−35% cost per lead"], hue: 338 },
-//   { no: "#5", title: "Brand & Website", niche: "healthcare clinic", results: ["+85% online bookings", "Top-3 local rankings"], hue: 312 },
-// ];
-
 export type Case = {
   no: string;
   title: string;
@@ -53,43 +44,69 @@ export type Case = {
   hue: number;
   image?: string;
   concept?: boolean;
-  client?: string;     
-  summary?: string;     
+  client?: string;
+  summary?: string;
   timeframe?: string;
   problem?: string;
   plan?: string[];
 };
 
 export const cases: Case[] = [
-  { no: "#1", title: "E-commerce Platform", niche: "fashion retail", hue: 330, concept: true,
+  {
+    no: "#1",
+    title: "E-commerce Platform",
+    niche: "fashion retail",
+    hue: 330,
+    concept: true,
     summary: "Concept: a fast online store with simple checkout and product pages built to convert.",
     problem: "Fashion stores lose buyers to slow pages and long checkouts.",
     plan: ["Fast product and category pages", "One-page checkout", "Mobile-first design", "Analytics to track conversion"],
-    results: [{ value: "+30%", label: "online revenue" }, { value: "<2s", label: "load time" }] },
-  
-    { no: "#2", title: "Fitness Mobile App", niche: "health startup", hue: 345, concept: true,
+    results: [{ value: "+30%", label: "online revenue" }, { value: "<2s", label: "load time" }],
+  },
+  {
+    no: "#2",
+    title: "Fitness Mobile App",
+    niche: "health startup",
+    hue: 345,
+    concept: true,
     summary: "Concept: a workout app with training plans, streaks and reminders that bring users back daily.",
     problem: "Most fitness apps are deleted within a week because users lose motivation.",
     plan: ["Personalised training plans", "Streaks and progress tracking", "Smart reminders", "iOS and Android from one codebase"],
-    results: [{ value: "10k", label: "downloads in year one" }, { value: "4.5+", label: "store rating" }] },
-
-  { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", hue: 320, concept: true,
+    results: [{ value: "10k", label: "downloads in year one" }, { value: "4.5+", label: "store rating" }],
+  },
+  {
+    no: "#3",
+    title: "SaaS Dashboard",
+    niche: "B2B logistics",
+    hue: 320,
+    concept: true,
     summary: "Concept: one dashboard that replaces manual spreadsheets with live shipment reports.",
     problem: "Logistics teams waste hours moving shipment data between spreadsheets.",
     plan: ["Live shipment dashboard", "Automated daily reports", "Role-based access", "Integrations with existing tools"],
-    results: [{ value: "−30%", label: "manual work" }, { value: "2×", label: "faster reporting" }] },
-
-  { no: "#4", title: "SEO + Google Ads", niche: "real estate", hue: 338, concept: true,
+    results: [{ value: "−30%", label: "manual work" }, { value: "2×", label: "faster reporting" }],
+  },
+  {
+    no: "#4",
+    title: "SEO + Google Ads",
+    niche: "real estate",
+    hue: 338,
+    concept: true,
     summary: "Concept: a local SEO and ads plan that brings in qualified property leads at a lower cost.",
     problem: "Real estate leads are expensive and most clicks never turn into enquiries.",
     plan: ["Local SEO and Google Business setup", "Ads built around buyer intent", "Landing pages for each campaign", "Monthly lead and cost reporting"],
-    results: [{ value: "2×", label: "qualified leads" }, { value: "−20%", label: "cost per lead" }] },
-
-  { no: "#5", title: "Brand & Website", niche: "healthcare clinic", hue: 312, concept: true,
+    results: [{ value: "2×", label: "qualified leads" }, { value: "−20%", label: "cost per lead" }],
+  },
+  {
+    no: "#5",
+    title: "Brand & Website",
+    niche: "healthcare clinic",
+    hue: 312,
+    concept: true,
     summary: "Concept: a clean clinic website with online booking and local search visibility.",
     problem: "Clinics lose patients because they are hard to find and hard to book.",
     plan: ["Clear brand and website", "Online appointment booking", "Local search optimisation", "Fast, accessible pages"],
-    results: [{ value: "+40%", label: "online bookings" }, { value: "Top 5", label: "local rankings" }] },
+    results: [{ value: "+40%", label: "online bookings" }, { value: "Top 5", label: "local rankings" }],
+  },
 ];
 
 export const process = [
@@ -113,19 +130,26 @@ export const promises = [
 export const footer = {
   blurb: "Tecnofyre builds the websites, apps and automations that ambitious brands run on, and stays to make them grow.",
   cols: [
-    { title: "Services", links: [
-      { label: "Web Development", href: "/services#web-development" },
-      { label: "Mobile Apps", href: "/services#mobile-apps" },
-      { label: "UI / UX Design", href: "/services#ui-ux-design" },
-      { label: "Digital Marketing", href: "/services#digital-marketing-seo" },
-      { label: "AI & Automation", href: "/services#ai-automation" },
-    ] },
-    { title: "Company", links: [
-      { label: "About", href: "/about" },
-      { label: "Work", href: "/work" },
-      { label: "Process", href: "/#process" },
-      { label: "Contact", href: "/contact" },
-    ] },
+    {
+      title: "Services",
+      links: [
+        { label: "Web Development", href: "/services/web-development" },
+        { label: "Mobile Apps", href: "/services/mobile-apps" },
+        { label: "UI / UX Design", href: "/services/ui-ux-design" },
+        { label: "Digital Marketing & SEO", href: "/services/digital-marketing-seo" },
+        { label: "Cloud & DevOps", href: "/services/cloud-devops" },
+        { label: "AI & Automation", href: "/services/ai-automation" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "About", href: "/about" },
+        { label: "Work", href: "/work" },
+        { label: "Process", href: "/services#process" },
+        { label: "Contact", href: "/contact" },
+      ],
+    },
   ],
 };
 
@@ -139,15 +163,19 @@ export const contact: {
   linkedin?: string;   // full URL
   instagram?: string;  // full URL
   facebook?: string;   // full URL
+  x?: string;          // full URL
+  X?: string;          // legacy alias if referenced anywhere
 } = {
   email: "info@tecnofyre.com",
   site: "https://tecnofyre.com",
-  whatsapp: "",
-  phone: "",
-  city: "",
-  linkedin: "",
-  instagram: "",
-  facebook: "",
+  whatsapp: "923311206777",
+  phone: "+92 331 1206777",
+  linkedin: "https://www.linkedin.com/company/tecnofyre",
+  instagram: "https://www.instagram.com/tecnofyre/",
+  facebook: "https://www.facebook.com/share/1A7wEdGVQr/",
+  x: "https://x.com/Tecnofyre",
+  X: "https://x.com/Tecnofyre",
+  city: "Karachi",
 };
 
 export const slug = (t: string) => t.toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -208,8 +236,7 @@ export const faqs = [
 ];
 
 // About page: the team. Bios describe each role; photos live in /public/team (original colours, framed only).
-
-export type Member = { name: string; role: string; photo: string; bio: string; focus?: string; years?: number; linkedin?: string};
+export type Member = { name: string; role: string; photo: string; bio: string; focus?: string; years?: number; linkedin?: string };
 export const team: Member[] = [
   { name: "Annas Zaman Qureshi", role: "Chairman", photo: "/team/anas-zaman-qureshi.webp",
     bio: "Chairs the board and guards Tecnofyre's long-term direction. Anas brings governance, financial discipline and steady counsel, helping leadership make bold bets wisely and build a company clients can trust for years." },

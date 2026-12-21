@@ -20,4 +20,8 @@ export default function AboutPage() {
   );
 }
 
-export const metadata: Metadata = { title: "About", description: "Tecnofyre is one senior team that designs, builds, launches and grows digital products, and stays for the results." };
+export const metadata: Metadata = {
+  title: "About: Our Web, App & Automation Team",
+  description: "Meet the Tecnofyre team: strategists, designers and engineers who design, build, launch and grow digital products, and stay for the results.",
+  alternates: { canonical: "/about" },
+};

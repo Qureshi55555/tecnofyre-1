@@ -17,4 +17,8 @@ export default function ServicesPage() {
   );
 }
 
-export const metadata: Metadata = { title: "Services", description: "Websites, mobile apps, UI/UX, marketing, cloud, CRM and AI automation: every lever of growth from one senior team." };
+export const metadata: Metadata = {
+  title: "Services: Web Development, Mobile Apps, SEO & AI Automation",
+  description: "Websites, mobile apps, UI/UX design, digital marketing and SEO, cloud and DevOps, CRM and AI automation: every lever of growth from one team.",
+  alternates: { canonical: "/services" },
+};

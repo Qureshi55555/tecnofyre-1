@@ -9,7 +9,7 @@ import { SplitReveal } from "./ui";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const DIM = 0.5; // opacity of inactive steps (was 0.18, too faint to read)
+const DIM = 0.5; // opacity of inactive step headings (was 0.18, too faint to read)
 
 /** Pinned on desktop: scrolling walks through each step while a progress rail fills. */
 export default function Process() {
@@ -18,13 +18,14 @@ export default function Process() {
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const steps = gsap.utils.toArray<HTMLElement>(".p-step");
-      gsap.set(steps, { opacity: DIM });
-      gsap.set(steps[0], { opacity: 1 });
+      const heads = steps.map((s) => s.querySelector<HTMLElement>(".p-head")).filter((el): el is HTMLElement => Boolean(el));
+      gsap.set(heads, { opacity: DIM });
+      gsap.set(heads[0], { opacity: 1 });
       const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: `+=${steps.length * 45}%`, pin: true, scrub: 0.8 } });
       tl.to(".p-rail", { scaleY: 1, ease: "none", duration: steps.length });
       steps.forEach((s, i) => {
         if (i === 0) return;
-        tl.to(steps[i - 1], { opacity: DIM, duration: 0.4 }, i - 0.2).to(s, { opacity: 1, duration: 0.4 }, i - 0.2)
+        tl.to(heads[i - 1], { opacity: DIM, duration: 0.4 }, i - 0.2).to(heads[i], { opacity: 1, duration: 0.4 }, i - 0.2)
           .fromTo(s.querySelector(".p-body"), { y: 20 }, { y: 0, duration: 0.4 }, i - 0.2);
       });
       tl.to(".p-glow", { yPercent: 300, ease: "none", duration: steps.length }, 0);
@@ -55,7 +56,7 @@ export default function Process() {
             {process.map((p) => (
               <li key={p.step} className="p-step relative">
                 <span className="absolute -left-[37px] top-3 sm:-left-[45px] h-2.5 w-2.5 rounded-full border-2 border-white bg-wine shadow-[0_0_0_4px_rgba(163,40,94,.15)]" />
-                <h3 className="text-[clamp(30px,3.4vw,48px)] tracking-tight">{p.step}</h3>
+                <h3 className="p-head text-[clamp(30px,3.4vw,48px)] tracking-tight">{p.step}</h3>
                 <p className="mt-1 text-[13px] font-medium text-wine">{p.time} · {p.deliverable}</p>
                 <p className="p-body mt-2 max-w-[460px] text-[16px] leading-snug text-muted">{p.body}</p>
               </li>
